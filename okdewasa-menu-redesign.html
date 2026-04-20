@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Struktur Menu — Portal OK Dewasa</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F0F4F8;
+  --white: #FFFFFF;
+  --blue-dark: #0A2540;
+  --blue: #1E6FC4;
+  --blue-mid: #2563EB;
+  --blue-light: #DBEAFE;
+  --teal: #0D9488;
+  --teal-light: #CCFBF1;
+  --red: #DC2626;
+  --red-light: #FEE2E2;
+  --amber: #D97706;
+  --amber-light: #FEF3C7;
+  --green: #059669;
+  --green-light: #D1FAE5;
+  --purple: #7C3AED;
+  --purple-light: #EDE9FE;
+  --rose: #E11D48;
+  --rose-light: #FFE4E6;
+  --slate: #475569;
+  --slate-light: #F1F5F9;
+  --border: #E2E8F0;
+  --text: #0F172A;
+  --text-mid: #334155;
+  --text-soft: #64748B;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--blue-dark);
+  padding: 8px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.55);
+}
+.topbar strong { color: rgba(255,255,255,0.85); }
+.topbar-right { display: flex; gap: 16px; align-items: center; }
+.topbar-clock { color: #7DD3FC; font-weight: 700; font-size: 12.5px; letter-spacing: 0.5px; }
+
+/* ── NAVBAR ── */
+.navbar {
+  background: var(--white);
+  border-bottom: 2px solid var(--border);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-logo {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, #1E6FC4, #0D9488);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 3px 10px rgba(30,111,196,0.3);
+}
+.brand-name { font-size: 15px; font-weight: 800; color: var(--blue-dark); letter-spacing: -0.3px; line-height: 1.2; }
+.brand-sub { font-size: 11px; color: var(--text-soft); font-weight: 400; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+.nav-link {
+  position: relative;
+  padding: 8px 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-soft);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  user-select: none;
+}
+.nav-link:hover { background: var(--slate-light); color: var(--blue); }
+.nav-link.active { background: var(--blue-light); color: var(--blue-mid); }
+.nav-link .caret { font-size: 8px; opacity: 0.5; transition: transform 0.2s; }
+.nav-link:hover .caret { transform: rotate(180deg); }
+
+/* DROPDOWN */
+.nav-link .dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  min-width: 220px;
+  padding: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: all 0.2s ease;
+  z-index: 300;
+}
+.nav-link:hover .dropdown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: background 0.1s;
+  text-decoration: none;
+}
+.dropdown-item:hover { background: var(--slate-light); color: var(--blue); }
+.dropdown-item .di-icon {
+  width: 28px; height: 28px;
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.dropdown-divider { height: 1px; background: var(--border); margin: 4px 0; }
+.dropdown-label {
+  padding: 6px 10px 2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-soft);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.navbar-right { display: flex; align-items: center; gap: 8px; }
+.btn-icon {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  background: var(--slate-light);
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  position: relative;
+  transition: background 0.15s;
+}
+.btn-icon:hover { background: var(--blue-light); }
+.notif-dot {
+  position: absolute; top: 5px; right: 5px;
+  width: 7px; height: 7px;
+  background: var(--red);
+  border-radius: 50%;
+  border: 2px solid white;
+}
+.avatar-btn {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--blue), var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: white;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(30,111,196,0.3);
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #0A2540 0%, #0E3D70 55%, #093355 100%);
+  padding: 44px 28px 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero-dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.06) 1.5px, transparent 1.5px);
+  background-size: 30px 30px;
+  pointer-events: none;
+}
+.hero-glow {
+  position: absolute;
+  width: 500px; height: 300px;
+  top: -100px; right: -100px;
+  background: radial-gradient(ellipse, rgba(30,111,196,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-glow2 {
+  position: absolute;
+  width: 300px; height: 300px;
+  bottom: -50px; left: 100px;
+  background: radial-gradient(ellipse, rgba(13,148,136,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+.hero-left { flex: 1; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 20px;
+  padding: 5px 13px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.75);
+  font-weight: 500;
+  margin-bottom: 14px;
+  backdrop-filter: blur(6px);
+}
+.hero-badge .dot { width: 7px; height: 7px; background: #4ADE80; border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
+
+.hero h2 {
+  font-size: 30px;
+  font-weight: 800;
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+.hero h2 em { font-style: normal; color: #7DD3FC; }
+.hero p {
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+  max-width: 400px;
+}
+
+/* Hero stats */
+.hero-stats {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+.hstat {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 12px 18px;
+  backdrop-filter: blur(6px);
+  flex: 1;
+}
+.hstat-num {
+  font-size: 22px;
+  font-weight: 800;
+  color: white;
+  line-height: 1;
+}
+.hstat-num sub { font-size: 12px; font-weight: 400; color: rgba(255,255,255,0.45); }
+.hstat-label { font-size: 10.5px; color: rgba(255,255,255,0.45); margin-top: 3px; }
+
+/* Hero tabs */
+.hero-tabs {
+  position: relative;
+  display: flex;
+  gap: 3px;
+  max-width: 1080px;
+  margin: 28px auto 0;
+}
+.htab {
+  padding: 10px 20px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.45);
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1px solid transparent;
+  border-bottom: none;
+}
+.htab:hover { color: rgba(255,255,255,0.75); }
+.htab.active {
+  background: var(--bg);
+  color: var(--blue-mid);
+  border-color: rgba(255,255,255,0.1);
+  border-bottom-color: var(--bg);
+}
+
+/* ── PAGE BODY ── */
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 28px 60px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 22px;
+}
+
+/* ── SECTION ── */
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.sec-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-title::before {
+  content:'';
+  width: 3px; height: 16px;
+  background: var(--blue-mid);
+  border-radius: 2px;
+}
+.sec-more {
+  font-size: 12px; font-weight: 600;
+  color: var(--blue); cursor: pointer;
+  text-decoration: none;
+}
+.sec-more:hover { text-decoration: underline; }
+
+/* ── QUICK ACCESS ── */
+.qa-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.qa-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  animation: fadeUp 0.4s ease both;
+}
+.qa-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 6px 20px rgba(30,111,196,0.12);
+  transform: translateY(-3px);
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.qa-card:nth-child(1){animation-delay:.05s}
+.qa-card:nth-child(2){animation-delay:.1s}
+.qa-card:nth-child(3){animation-delay:.15s}
+.qa-card:nth-child(4){animation-delay:.2s}
+.qa-card:nth-child(5){animation-delay:.25s}
+.qa-card:nth-child(6){animation-delay:.3s}
+.qa-card:nth-child(7){animation-delay:.35s}
+.qa-card:nth-child(8){animation-delay:.4s}
+
+.qa-ico {
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.qa-ico.b { background: var(--blue-light); }
+.qa-ico.t { background: var(--teal-light); }
+.qa-ico.a { background: var(--amber-light); }
+.qa-ico.r { background: var(--red-light); }
+.qa-ico.g { background: var(--green-light); }
+.qa-ico.p { background: var(--purple-light); }
+.qa-ico.s { background: var(--slate-light); }
+.qa-ico.ro{ background: var(--rose-light); }
+
+.qa-lbl { font-size: 11px; font-weight: 600; color: var(--text-mid); line-height: 1.3; }
+
+/* ── MENU SECTIONS ── */
+.menu-group {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.menu-group-header {
+  padding: 12px 16px;
+  background: var(--slate-light);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mgh-icon {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+}
+.mgh-title { font-size: 13px; font-weight: 700; color: var(--text); }
+.mgh-count {
+  margin-left: auto;
+  background: var(--border);
+  border-radius: 20px;
+  padding: 2px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+.menu-items { padding: 6px; }
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-decoration: none;
+  gap: 10px;
+}
+.menu-item:hover { background: var(--slate-light); }
+.menu-item-left { display: flex; align-items: center; gap: 10px; flex: 1; }
+.menu-item-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.menu-item-text { font-size: 12.5px; font-weight: 600; color: var(--text-mid); }
+.menu-item-desc { font-size: 11px; color: var(--text-soft); font-weight: 400; margin-top: 1px; }
+.menu-item-arrow { font-size: 11px; color: var(--text-soft); flex-shrink: 0; }
+.menu-item-badge {
+  font-size: 10px; font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+.badge-new { background: var(--red-light); color: var(--red); }
+.badge-update { background: var(--amber-light); color: var(--amber); }
+
+/* ── SIDEBAR ── */
+.sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+.scard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  animation: fadeUp 0.5s ease both;
+}
+.scard-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.scard-title {
+  font-size: 13px; font-weight: 700;
+  color: var(--text);
+  display: flex; align-items: center; gap: 7px;
+}
+.scard-body { padding: 14px 16px; }
+
+/* Profile */
+.prof-top {
+  display: flex; align-items: center; gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.prof-ava {
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--blue), var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 800; color: white;
+}
+.prof-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.prof-role { font-size: 11px; color: var(--text-soft); }
+.prof-unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--blue-light);
+  color: var(--blue-mid);
+  border-radius: 20px;
+  padding: 2px 9px;
+  font-size: 10.5px;
+  font-weight: 600;
+  margin-top: 3px;
+}
+.prof-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ps { background: var(--slate-light); border-radius: 8px; padding: 10px 12px; }
+.ps-num { font-size: 20px; font-weight: 800; color: var(--text); }
+.ps-lbl { font-size: 10px; color: var(--text-soft); }
+
+/* Announcements */
+.ann { padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; gap: 10px; }
+.ann:last-child { border-bottom: none; padding-bottom: 0; }
+.ann-ico {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.ann-title { font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.3; margin-bottom: 2px; }
+.ann-meta { font-size: 11px; color: var(--text-soft); }
+
+/* Links */
+.ext-link {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 9px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-decoration: none;
+}
+.ext-link:hover { background: var(--slate-light); }
+.ext-link-left { display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 500; color: var(--text-mid); }
+.ext-link-ico { font-size: 15px; }
+.ext-link-arr { font-size: 11px; color: var(--text-soft); }
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  padding: 14px 28px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11.5px; color: var(--text-soft);
+}
+.footer strong { color: var(--text-mid); }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div>🏥 <strong>RS Pusat Jantung Nasional Harapan Kita</strong> &nbsp;·&nbsp; Jl. S. Parman Kav. 87, Jakarta Barat</div>
+  <div class="topbar-right">
+    <span>Senin, 20 April 2026</span>
+    <span class="topbar-clock" id="clock">--:--</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="brand">
+    <div class="brand-logo">🫀</div>
+    <div>
+      <div class="brand-name">Portal OK Dewasa</div>
+      <div class="brand-sub">Bedah · Anestesi · Perfusi — PJNHK</div>
+    </div>
+  </div>
+
+  <div class="nav-links">
+
+    <div class="nav-link active">🏠 Beranda</div>
+
+    <div class="nav-link">📋 Operasi <span class="caret">▾</span>
+      <div class="dropdown">
+        <div class="dropdown-label">Menu Operasi</div>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--blue-light)">📅</div>Jadwal Operasi</a>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--amber-light)">📋</div>Laporan Jaga</a>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--slate-light)">📁</div>Laporan Operasi Lainnya</a>
+      </div>
+    </div>
+
+    <div class="nav-link">🛡 Mutu & Keselamatan <span class="caret">▾</span>
+      <div class="dropdown">
+        <div class="dropdown-label">Indikator & Monitoring</div>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--green-light)">📊</div>Indikator Mutu</a>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--red-light)">⚠️</div>IKP OK Dewasa</a>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--amber-light)">🦠</div>IDO</a>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-label">Audit & SSC</div>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--blue-light)">✅</div>Audit SSC</a>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--teal-light)">👁</div>Monitoring SSC</a>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--purple-light)">🔍</div>Monitoring Assessment Bedah</a>
+      </div>
+    </div>
+
+    <div class="nav-link">💉 Anestesi & Perfusi <span class="caret">▾</span>
+      <div class="dropdown">
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--purple-light)">💉</div>Laporan Anestesi</a>
+      </div>
+    </div>
+
+    <div class="nav-link">🔧 Kelengkapan OK <span class="caret">▾</span>
+      <div class="dropdown">
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--blue-light)">⚡</div>Generator Pacing</a>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--red-light)">🫀</div>IABP</a>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--amber-light)">⚙️</div>Kalibrasi DC</a>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--teal-light)">🏷</div>Peminjaman Alat</a>
+      </div>
+    </div>
+
+    <div class="nav-link">📁 Administrasi <span class="caret">▾</span>
+      <div class="dropdown" style="min-width:240px">
+        <div class="dropdown-label">Laporan & Rekap</div>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--blue-light)">🔁</div>Rekap Pasien Redo</a>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--amber-light)">⏸</div>Penundaan Pasien</a>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--slate-light)">📋</div>Laporan In Charge</a>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--green-light)">📝</div>Notulensi Morning Report</a>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-label">SDM & Kebersihan</div>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--teal-light)">🧹</div>Kebersihan OK</a>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--rose-light)">🏆</div>Grading</a>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--purple-light)">💰</div>Lemburan</a>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--amber-light)">📤</div>Update JPL Mandiri</a>
+      </div>
+    </div>
+
+    <div class="nav-link">📚 Referensi <span class="caret">▾</span>
+      <div class="dropdown">
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--blue-light)">📚</div>E-Perpustakaan</a>
+        <a class="dropdown-item" href="#"><div class="di-icon" style="background:var(--teal-light)">🖼</div>Galeri</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="navbar-right">
+    <button class="btn-icon">🔔<span class="notif-dot"></span></button>
+    <button class="btn-icon">🔍</button>
+    <div class="avatar-btn">IR</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Sistem aktif · Senin, 20 April 2026
+      </div>
+      <h2>Halo, <em>Tim OK Dewasa! 👋</em></h2>
+      <p>Portal terpadu operasi, mutu, kelengkapan, dan administrasi unit bedah dewasa PJNHK.</p>
+      <div class="hero-stats">
+        <div class="hstat">
+          <div class="hstat-num">8<sub> operasi</sub></div>
+          <div class="hstat-label">Terjadwal Hari Ini</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-num">3<sub> aktif</sub></div>
+          <div class="hstat-label">Sedang Berlangsung</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-num">97.2<sub>%</sub></div>
+          <div class="hstat-label">Compliance SSC</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-num">0</div>
+          <div class="hstat-label">Insiden Bulan Ini</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-tabs">
+    <div class="htab active">🏠 Beranda</div>
+    <div class="htab">📋 Operasi</div>
+    <div class="htab">🛡 Mutu</div>
+    <div class="htab">🔧 Kelengkapan</div>
+    <div class="htab">📁 Administrasi</div>
+  </div>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+  <div>
+
+    <!-- QUICK ACCESS -->
+    <div class="sec-head">
+      <div class="sec-title">Akses Cepat</div>
+    </div>
+    <div class="qa-grid">
+      <a class="qa-card" href="#"><div class="qa-ico b">📅</div><div class="qa-lbl">Jadwal Operasi</div></a>
+      <a class="qa-card" href="#"><div class="qa-ico t">📊</div><div class="qa-lbl">Indikator Mutu</div></a>
+      <a class="qa-card" href="#"><div class="qa-ico a">✅</div><div class="qa-lbl">Audit SSC</div></a>
+      <a class="qa-card" href="#"><div class="qa-ico r">⚠️</div><div class="qa-lbl">IKP OK Dewasa</div></a>
+      <a class="qa-card" href="#"><div class="qa-ico g">📋</div><div class="qa-lbl">Laporan In Charge</div></a>
+      <a class="qa-card" href="#"><div class="qa-ico p">💉</div><div class="qa-lbl">Anestesi</div></a>
+      <a class="qa-card" href="#"><div class="qa-ico s">💰</div><div class="qa-lbl">Lemburan</div></a>
+      <a class="qa-card" href="#"><div class="qa-ico ro">🏆</div><div class="qa-lbl">Grading</div></a>
+    </div>
+
+    <!-- SEMUA MENU -->
+    <div class="sec-head"><div class="sec-title">Semua Menu</div></div>
+
+    <!-- OPERASI -->
+    <div class="menu-group">
+      <div class="menu-group-header">
+        <div class="mgh-icon" style="background:var(--blue-light)">📋</div>
+        <div class="mgh-title">Operasi</div>
+        <div class="mgh-count">3 menu</div>
+      </div>
+      <div class="menu-items">
+        <a class="menu-item" href="#">
+          <div class="menu-item-left">
+            <div class="menu-item-icon" style="background:var(--blue-light)">📅</div>
+            <div><div class="menu-item-text">Jadwal Operasi</div><div class="menu-item-desc">Jadwal & laporan jaga harian</div></div>
+          </div>
+          <span class="menu-item-arrow">›</span>
+        </a>
+        <a class="menu-item" href="#">
+          <div class="menu-item-left">
+            <div class="menu-item-icon" style="background:var(--amber-light)">📋</div>
+            <div><div class="menu-item-text">Laporan Jaga</div><div class="menu-item-desc">Rekap laporan perawat jaga</div></div>
+          </div>
+          <span class="menu-item-arrow">›</span>
+        </a>
+        <a class="menu-item" href="#">
+          <div class="menu-item-left">
+            <div class="menu-item-icon" style="background:var(--slate-light)">📁</div>
+            <div><div class="menu-item-text">Laporan Operasi Lainnya</div><div class="menu-item-desc">Laporan operasi di luar kategori utama</div></div>
+          </div>
+          <span class="menu-item-arrow">›</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- MUTU & KESELAMATAN -->
+    <div class="menu-group">
+      <div class="menu-group-header">
+        <div class="mgh-icon" style="background:var(--green-light)">🛡</div>
+        <div class="mgh-title">Mutu & Keselamatan</div>
+        <div class="mgh-count">6 menu</div>
+      </div>
+      <div class="menu-items">
+        <a class="menu-item" href="#">
+          <div class="menu-item-left">
+            <div class="menu-item-icon" style="background:var(--green-light)">📊</div>
+            <div><div class="menu-item-text">Indikator Mutu</div><div class="menu-item-desc">Dashboard indikator mutu bulanan</div></div>
+          </div>
+          <span class="menu-item-badge badge-update">Update</span>
+          <span class="menu-item-arrow">›</span>
+        </a>
+        <a class="menu-item" href="#">
+          <div class="menu-item-left">
+            <div class="menu-item-icon" style="background:var(--red-light)">⚠️</div>
+            <div><div class="menu-item-text">IKP OK Dewasa</div><div class="menu-item-desc">Insiden keselamatan pasien</div></div>
+          </div>
+          <span class="menu-item-arrow">›</span>
+        </a>
+        <a class="menu-item" href="#">
+          <div class="menu-item-left">
+            <div class="menu-item-icon" style="background:var(--amber-light)">🦠</div>
+            <div><div class="menu-item-text">IDO</div><div class="menu-item-desc">Infeksi daerah operasi</div></div>
+          </div>
+          <span class="menu-item-arrow">›</span>
+        </a>
+        <a class="menu-item" href="#">
+          <div class="menu-item-left">
+            <div class="menu-item-icon" style="background:var(--blue-light)">✅</div>
+            <div><div class="menu-item-text">Audit SSC</div><div class="menu-item-desc">Audit Surgical Safety Checklist</div></div>
+          </div>
+          <span class="menu-item-arrow">›</span>
+        </a>
+        <a class="menu-item" href="#">
+          <div class="menu-item-left">
+            <div class="menu-item-icon" style="background:var(--teal-light)">👁</div>
+            <div><div class="menu-item-text">Monitoring SSC</div><div class="menu-item-desc">Monitoring kepatuhan SSC</div></div>
+          </div>
+          <span class="menu-item-arrow">›</span>
+        </a>
+        <a class="menu-item" href="#">
+          <div class="menu-item-left">
+            <div class="menu-item-icon" style="background:var(--purple-light)">🔍</div>
+            <div><div class="menu-item-text">Monitoring Assessment Bedah</div><div class="menu-item-desc">Monitoring penilaian pra-operasi</div></div>
+          </div>
+          <span class="menu-item-arrow">›</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ANESTESI & PERFUSI -->
+    <div class="menu-group">
+      <div class="menu-group-header">
+        <div class="mgh-icon" style="background:var(--purple-light)">💉</div>
+        <div class="mgh-title">Anestesi & Perfusi</div>
+        <div class="mgh-count">1 menu</div>
+      </div>
+      <div class="menu-items">
+        <a class="menu-item" href="#">
+          <div class="menu-item-left">
+            <div class="menu-item-icon" style="background:var(--purple-light)">💉</div>
+            <div><div class="menu-item-text">Laporan Anestesi</div><div class="menu-item-desc">Rekap & dokumentasi anestesi</div></div>
+          </div>
+          <span class="menu-item-arrow">›</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- KELENGKAPAN OK -->
+    <div class="menu-group">
+      <div class="menu-group-header">
+        <div class="mgh-icon" style="background:var(--blue-light)">🔧</div>
+        <div class="mgh-title">Kelengkapan OK</div>
+        <div class="mgh-count">4 menu</div>
+      </div>
+      <div class="menu-items">
+        <a class="menu-item" href="#"><div class="menu-item-left"><div class="menu-item-icon" style="background:var(--blue-light)">⚡</div><div><div class="menu-item-text">Generator Pacing</div><div class="menu-item-desc">Monitoring generator & TPM</div></div></div><span class="menu-item-arrow">›</span></a>
+        <a class="menu-item" href="#"><div class="menu-item-left"><div class="menu-item-icon" style="background:var(--red-light)">🫀</div><div><div class="menu-item-text">IABP</div><div class="menu-item-desc">Intra-Aortic Balloon Pump</div></div></div><span class="menu-item-badge badge-new">Baru</span><span class="menu-item-arrow">›</span></a>
+        <a class="menu-item" href="#"><div class="menu-item-left"><div class="menu-item-icon" style="background:var(--amber-light)">⚙️</div><div><div class="menu-item-text">Kalibrasi DC</div><div class="menu-item-desc">Jadwal & rekap kalibrasi defibrilator</div></div></div><span class="menu-item-arrow">›</span></a>
+        <a class="menu-item" href="#"><div class="menu-item-left"><div class="menu-item-icon" style="background:var(--teal-light)">🏷</div><div><div class="menu-item-text">Peminjaman Alat</div><div class="menu-item-desc">Formulir peminjaman alat OK</div></div></div><span class="menu-item-arrow">›</span></a>
+      </div>
+    </div>
+
+    <!-- ADMINISTRASI -->
+    <div class="menu-group">
+      <div class="menu-group-header">
+        <div class="mgh-icon" style="background:var(--slate-light)">📁</div>
+        <div class="mgh-title">Administrasi</div>
+        <div class="mgh-count">8 menu</div>
+      </div>
+      <div class="menu-items">
+        <a class="menu-item" href="#"><div class="menu-item-left"><div class="menu-item-icon" style="background:var(--blue-light)">🔁</div><div><div class="menu-item-text">Rekap Pasien Redo</div><div class="menu-item-desc">Data pasien operasi ulang</div></div></div><span class="menu-item-arrow">›</span></a>
+        <a class="menu-item" href="#"><div class="menu-item-left"><div class="menu-item-icon" style="background:var(--amber-light)">⏸</div><div><div class="menu-item-text">Penundaan Pasien</div><div class="menu-item-desc">Rekap & alasan penundaan</div></div></div><span class="menu-item-arrow">›</span></a>
+        <a class="menu-item" href="#"><div class="menu-item-left"><div class="menu-item-icon" style="background:var(--slate-light)">📋</div><div><div class="menu-item-text">Laporan In Charge</div><div class="menu-item-desc">Laporan penanggung jawab shift</div></div></div><span class="menu-item-arrow">›</span></a>
+        <a class="menu-item" href="#"><div class="menu-item-left"><div class="menu-item-icon" style="background:var(--teal-light)">🧹</div><div><div class="menu-item-text">Kebersihan OK</div><div class="menu-item-desc">Monitoring kebersihan ruang operasi</div></div></div><span class="menu-item-arrow">›</span></a>
+        <a class="menu-item" href="#"><div class="menu-item-left"><div class="menu-item-icon" style="background:var(--green-light)">📝</div><div><div class="menu-item-text">Notulensi Morning Report</div><div class="menu-item-desc">Rekap morning report OK dewasa</div></div></div><span class="menu-item-arrow">›</span></a>
+        <a class="menu-item" href="#"><div class="menu-item-left"><div class="menu-item-icon" style="background:var(--rose-light)">🏆</div><div><div class="menu-item-text">Grading</div><div class="menu-item-desc">Penilaian kinerja tim OK</div></div></div><span class="menu-item-arrow">›</span></a>
+        <a class="menu-item" href="#"><div class="menu-item-left"><div class="menu-item-icon" style="background:var(--purple-light)">💰</div><div><div class="menu-item-text">Lemburan</div><div class="menu-item-desc">Rekap jam & perhitungan lembur</div></div></div><span class="menu-item-arrow">›</span></a>
+        <a class="menu-item" href="#"><div class="menu-item-left"><div class="menu-item-icon" style="background:var(--amber-light)">📤</div><div><div class="menu-item-text">Update JPL Mandiri</div><div class="menu-item-desc">Upload JPL mandiri perawat</div></div></div><span class="menu-item-badge badge-update">Deadline</span><span class="menu-item-arrow">›</span></a>
+      </div>
+    </div>
+
+    <!-- REFERENSI -->
+    <div class="menu-group">
+      <div class="menu-group-header">
+        <div class="mgh-icon" style="background:var(--teal-light)">📚</div>
+        <div class="mgh-title">Referensi</div>
+        <div class="mgh-count">2 menu</div>
+      </div>
+      <div class="menu-items">
+        <a class="menu-item" href="#"><div class="menu-item-left"><div class="menu-item-icon" style="background:var(--blue-light)">📚</div><div><div class="menu-item-text">E-Perpustakaan</div><div class="menu-item-desc">Referensi & jurnal keperawatan</div></div></div><span class="menu-item-arrow">›</span></a>
+        <a class="menu-item" href="#"><div class="menu-item-left"><div class="menu-item-icon" style="background:var(--teal-light)">🖼</div><div><div class="menu-item-text">Galeri</div><div class="menu-item-desc">Dokumentasi kegiatan tim OK</div></div></div><span class="menu-item-arrow">›</span></a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="scard">
+      <div class="scard-head"><div class="scard-title">👤 Profil</div></div>
+      <div class="scard-body">
+        <div class="prof-top">
+          <div class="prof-ava">IR</div>
+          <div>
+            <div class="prof-name">Irza</div>
+            <div class="prof-role">Koordinator OK Dewasa</div>
+            <div class="prof-unit">🫀 Unit Bedah Dewasa</div>
+          </div>
+        </div>
+        <div class="prof-stats">
+          <div class="ps"><div class="ps-num">124</div><div class="ps-lbl">Operasi Bulan Ini</div></div>
+          <div class="ps"><div class="ps-num">8</div><div class="ps-lbl">Lembur Bulan Ini</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="scard-head"><div class="scard-title">📢 Pengumuman</div><a class="sec-more" href="#">Semua</a></div>
+      <div class="scard-body" style="padding:10px 14px">
+        <div class="ann">
+          <div class="ann-ico" style="background:var(--red-light)">🔴</div>
+          <div><div class="ann-title">Kalibrasi DC Defib OK 2</div><div class="ann-meta">Hari ini · 14.00 WIB</div></div>
+        </div>
+        <div class="ann">
+          <div class="ann-ico" style="background:var(--amber-light)">🟡</div>
+          <div><div class="ann-title">Morning Report Selasa 21 April</div><div class="ann-meta">Besok · 07.00 WIB</div></div>
+        </div>
+        <div class="ann">
+          <div class="ann-ico" style="background:var(--blue-light)">🔵</div>
+          <div><div class="ann-title">Batas Upload JPL Mandiri</div><div class="ann-meta">Jumat, 25 April 2026</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="scard-head"><div class="scard-title">🔗 Sistem Terintegrasi</div></div>
+      <div class="scard-body" style="padding:8px">
+        <a class="ext-link" href="#"><div class="ext-link-left"><span class="ext-link-ico">🖥</span>EMR PJNHK</div><span class="ext-link-arr">↗</span></a>
+        <a class="ext-link" href="#"><div class="ext-link-left"><span class="ext-link-ico">📋</span>Register OK</div><span class="ext-link-arr">↗</span></a>
+        <a class="ext-link" href="#"><div class="ext-link-left"><span class="ext-link-ico">📓</span>Logbook RS</div><span class="ext-link-arr">↗</span></a>
+        <a class="ext-link" href="#"><div class="ext-link-left"><span class="ext-link-ico">🏛</span>Logbook Kemenkes</div><span class="ext-link-arr">↗</span></a>
+        <a class="ext-link" href="#"><div class="ext-link-left"><span class="ext-link-ico">🎓</span>Download SKP</div><span class="ext-link-arr">↗</span></a>
+        <a class="ext-link" href="#"><div class="ext-link-left"><span class="ext-link-ico">📊</span>Monitoring Instrumen</div><span class="ext-link-arr">↗</span></a>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <span>© 2026 <strong>Portal OK Dewasa</strong> — RS Pusat Jantung Nasional Harapan Kita</span>
+  <span>Creative Bay · Tim OK Dewasa 2025–2026</span>
+</div>
+
+<script>
+  function tick() {
+    document.getElementById('clock').textContent =
+      new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
+  }
+  tick(); setInterval(tick, 1000);
+
+  document.querySelectorAll('.htab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.htab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
